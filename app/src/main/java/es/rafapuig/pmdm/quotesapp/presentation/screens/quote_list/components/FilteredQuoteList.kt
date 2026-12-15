@@ -22,7 +22,8 @@ import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 fun FilteredQuoteList(
     quotes: List<Quote>,
     isSearchBarVisible: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onQuoteSelected : (Quote) -> Unit = {}
 ) {
     var query by rememberSaveable { mutableStateOf("") }
 
@@ -42,7 +43,8 @@ fun FilteredQuoteList(
             QuoteListItem(
                 quote = quote,
                 modifier = Modifier
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                onQuoteClick = onQuoteSelected
             )
         }
     }

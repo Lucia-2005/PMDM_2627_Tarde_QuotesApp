@@ -21,7 +21,10 @@ import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 @Composable
 fun QuoteListScreen(
     quotes: List<Quote>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onQuoteSelected: (Quote) -> Unit = {},
+    onRandomQuote: () -> Unit = {},
+    onAbout: () -> Unit = {}
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
@@ -36,14 +39,16 @@ fun QuoteListScreen(
                 scrollBehavior = scrollBehavior,
                 isFavoriteOn = toggleFilterFavorites,
                 onFavorite = { toggleFilterFavorites = !toggleFilterFavorites },
-                onSearch = { toggleSearchBar = !toggleSearchBar }
+                onSearch = { toggleSearchBar = !toggleSearchBar },
+                onAbout = onAbout
             )
         }
     ) { innerPadding ->
         FilteredQuoteList(
             modifier = Modifier.padding(innerPadding),
             quotes = quotes,
-            isSearchBarVisible = toggleSearchBar
+            isSearchBarVisible = toggleSearchBar,
+            onQuoteSelected = onQuoteSelected
         )
     }
 }

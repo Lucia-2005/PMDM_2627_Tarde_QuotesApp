@@ -9,20 +9,22 @@ object QuoteManager {
         *QuoteProvider.programmingQuotes.toTypedArray()
     )
 
-    fun toggleFavorite(id: Int) {
-        val index = quotes.indexOfFirst { it.id == id }
-        if (index != -1) {
-            quotes[index].let {
-                quotes[index] = it.copy(isFavorite = !it.isFavorite)
+    fun toggleFavorite(id: Int) =
+        quotes.indexOfFirst { it.id == id }
+            .also { index ->
+                if (index != -1) {
+                    quotes[index].let { quote ->
+                        quotes[index] = quote.copy(isFavorite = !quote.isFavorite)
+                    }
+                }
             }
-        }
-    }
+
 
     fun filteredQuotes(query: String): List<Quote> =
         if (query.isNotBlank()) {
             quotes.filter {
                 query.lowercase() in it.author.lowercase()
-                 || query.lowercase() in it.text.lowercase()
+                        || query.lowercase() in it.text.lowercase()
             }
         } else {
             quotes
